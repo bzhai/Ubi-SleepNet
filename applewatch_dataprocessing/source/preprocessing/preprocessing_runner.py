@@ -3,34 +3,35 @@ import time
 from source.analysis.figures.data_plot_builder import DataPlotBuilder
 from source.analysis.setup.subject_builder import SubjectBuilder
 from source.preprocessing.activity_count.activity_count_service import ActivityCountService
-from source.preprocessing.feature_builder import FeatureBuilder
+from source.preprocessing.fusion_feature_builder import FusionFeatureBuilder
 from source.preprocessing.raw_data_processor import RawDataProcessor
 from source.preprocessing.time.circadian_service import CircadianService
+from source.preprocessing.feature_builder import FeatureBuilder
 
-
-def run_preprocessing(subject_set, crop=False):
+def run_preprocessing(subject_set, clean=False, build=False, method="mesa", hz=1):
     start_time = time.time()
-    # we only need crop the data once
-    if crop:
+
+    if clean:
         for subject in subject_set:
             print("Cropping data from subject " + str(subject) + "...")
-            RawDataProcessor.crop_all(str(subject))
+            RawDataProcessor.crop_all(str(subject), hz=hz)
 
     # ActivityCountService.build_activity_counts()  # This uses MATLAB, but has been replaced with a python implementation
-    # CircadianService.build_circadian_model() # Both of the circadian lines require MATLAB to run
+    # CircadianService.build_circadian_model() # requires MATLAB to run
     # CircadianService.build_circadian_mesa()
-
-    for subject in subject_set:
-        FeatureBuilder.build(str(subject))
-
+    if build:
+        for subject in subject_set:
+            if method == "mesa":
+                FusionFeatureBuilder.build_mesa_protocol(str(subject), hz)
+            # FeatureBuilder.build(str(subject))
+            else:
+                FusionFeatureBuilder.build(str(subject))
     end_time = time.time()
     print("Execution took " + str((end_time - start_time) / 60) + " minutes")
 
 
-first_time_build = True
-is_plot = False
 subject_ids = SubjectBuilder.get_all_subject_ids()
-run_preprocessing(subject_ids, crop=first_time_build)
-if is_plot:
-    for subject in subject_ids:
-        DataPlotBuilder.make_data_demo(subject, False)
+run_preprocessing(subject_ids, clean=True, build=True, method="mesa", hz=1)
+
+# for subject in subject_ids:
+#     DataPlotBuilder.make_data_demo(subject, True)

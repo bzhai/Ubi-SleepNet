@@ -22,6 +22,15 @@ class TimeBasedFeatureService(object):
         np.savetxt(feature_path, feature, fmt='%f')
 
     @staticmethod
+    def get_path_for_time_mesa_protocol(subject_id):
+        return Constants.FEATURE_FILE_PATH.joinpath("mesa", subject_id + '_time_feature.out')
+
+    @staticmethod
+    def write_time_mesa_protocol(subject_id, feature):
+        feature_path = TimeBasedFeatureService.get_path_for_time_mesa_protocol(subject_id)
+        np.savetxt(feature_path, feature, fmt='%f')
+
+    @staticmethod
     def load_circadian_model(subject_id):
         feature_path = TimeBasedFeatureService.get_path_for_circadian_model(subject_id)
         feature = pd.read_csv(str(feature_path), delimiter=' ').values
@@ -47,8 +56,17 @@ class TimeBasedFeatureService(object):
         return Constants.FEATURE_FILE_PATH.joinpath(subject_id + '_cosine_feature.out')
 
     @staticmethod
+    def get_path_for_cosine_mesa_protocol(subject_id):
+        return Constants.FEATURE_FILE_PATH.joinpath("mesa", subject_id + '_cosine_feature.out')
+
+    @staticmethod
     def write_cosine(subject_id, feature):
         feature_path = TimeBasedFeatureService.get_path_for_cosine(subject_id)
+        np.savetxt(feature_path, feature, fmt='%f')
+
+    @staticmethod
+    def write_cosine_mesa_protocol(subject_id, feature):
+        feature_path = TimeBasedFeatureService.get_path_for_cosine_mesa_protocol(subject_id)
         np.savetxt(feature_path, feature, fmt='%f')
 
     @staticmethod

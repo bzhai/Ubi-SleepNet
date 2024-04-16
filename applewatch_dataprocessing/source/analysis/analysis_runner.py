@@ -1,7 +1,5 @@
 import time
-from datetime import datetime
-from pathlib import Path
-import os
+
 from sklearn.neural_network import MLPClassifier
 
 from source import utils
@@ -31,7 +29,7 @@ def figures_leave_one_out_sleep_wake_performance():
     PerformancePlotBuilder.make_single_threshold_histograms(classifier_summary)
 
 
-def figures_leave_one_out_three_class_performance(result_path):
+def figures_leave_one_out_three_class_performance():
     attributed_classifier = AttributedClassifier(name='Neural Net',
                                                  classifier=MLPClassifier(activation='relu',
                                                                           hidden_layer_sizes=(15, 15, 15),
@@ -41,9 +39,8 @@ def figures_leave_one_out_three_class_performance(result_path):
 
     if Constants.VERBOSE:
         print('Running ' + attributed_classifier.name + '...')
-    classifier_summary = ThreeClassClassifierSummaryBuilder.build_leave_one_out(attributed_classifier, feature_sets,
-                                                                                result_path)
-    # PerformancePlotBuilder.make_bland_altman(classifier_summary)
+    classifier_summary = ThreeClassClassifierSummaryBuilder.build_leave_one_out(attributed_classifier, feature_sets)
+    PerformancePlotBuilder.make_bland_altman(classifier_summary)
 
 
 def figure_leave_one_out_roc_and_pr():
@@ -86,7 +83,7 @@ def figures_mc_sleep_wake():
 def figures_mc_three_class():
     classifiers = utils.get_classifiers()
     feature_sets = utils.get_base_feature_sets()
-    trial_count = 1
+    trial_count = 20
 
     three_class_performance_summaries = []
     for attributed_classifier in classifiers:
@@ -185,25 +182,19 @@ def figures_compare_time_based_features():
 
 
 start_time = time.time()
-# figure_leave_one_out_roc_and_pr()
+figure_leave_one_out_roc_and_pr()
 
 # figures_mc_sleep_wake()
-# figures_mc_three_class()
+figures_mc_three_class()
 
 # figures_leave_one_out_sleep_wake_performance()
-result_path = Path(datetime.now().strftime("%Y%m%d-%H%M%S"))
-if not os.path.exists(result_path):
-    Path(result_path).mkdir(parents=True, exist_ok=True)
-result_path = result_path.absolute()
-print(f"Results saved to {result_path}")
-figures_leave_one_out_three_class_performance(result_path)
-figures_mesa_three_class()
-# figure_leave_one_out_roc_and_pr()
+figures_leave_one_out_three_class_performance()
+figure_leave_one_out_roc_and_pr()
 
 # figures_mesa_sleep_wake()
+# figures_mesa_three_class()
 
-
-# figures_compare_time_based_features()
+figures_compare_time_based_features()
 end_time = time.time()
 
 print('Elapsed time to generate figure: ' + str((end_time - start_time) / 60) + ' minutes')

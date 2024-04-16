@@ -9,8 +9,8 @@ maxDaysToAverage = 5; % Window of days to use in computing "average day"
 binSizeForStepsInMinutes = 10; % Bin size for integration
 
 close all;
-%valid_subjects = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 19, 20, 22, 23, 25, 27, 28, 29, 30, 32, 33, 34, 35, 38, 39, 41, 42];
-valid_subjects = [3509524, 5132496, 1066528, 5498603, 2638030, 2598705, 5383425, 1455390, 4018081, 9961348, 1449548, 8258170, 781756, 9106476, 8686948, 8530312, 3997827, 4314139, 1818471, 4426783, 8173033, 7749105, 5797046, 759667, 8000685, 6220552, 844359, 9618981, 1360686, 46343,8692923]; 
+valid_subjects = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 19, 20, 22, 23, 25, 27, 28, 29, 30, 32, 33, 34, 35, 38, 39, 41, 42];
+    
 for subject_num = valid_subjects
     fprintf('Running subject %d...\n',subject_num)
     

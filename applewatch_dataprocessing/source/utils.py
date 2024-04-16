@@ -15,8 +15,10 @@ from source.analysis.setup.attributed_classifier import AttributedClassifier
 from source.analysis.setup.feature_type import FeatureType
 
 
+# def get_project_root() -> Path:
+#     return Path(__file__).parent.parent
 def get_project_root() -> Path:
-    return Path(__file__).parent.parent
+    return Path(r'P:\Dataset\Apple_watch_sleep_dataset')
 
 
 def get_classifiers():
@@ -33,18 +35,15 @@ def get_classifiers():
         #                          classifier=KNeighborsClassifier(weights='distance')),
             AttributedClassifier(name='Neural Net',
                                  classifier=MLPClassifier(activation='relu', hidden_layer_sizes=(15, 15, 15),
-                                                          max_iter=2, alpha=0.01, solver='adam', verbose=False,
+                                                          max_iter=2000, alpha=0.01, solver='adam', verbose=False,
                                                           n_iter_no_change=20))]
 
 
 def get_base_feature_sets():
-    return [
-            # [FeatureType.count],
-            # [FeatureType.heart_rate],
-            # [FeatureType.count, FeatureType.heart_rate],
-            # [FeatureType.count, FeatureType.heart_rate, FeatureType.cosine],
-            [FeatureType.count, FeatureType.heart_rate, FeatureType.circadian_model]
-    ]
+    return [[FeatureType.count],
+            [FeatureType.heart_rate],
+            [FeatureType.count, FeatureType.heart_rate],
+            [FeatureType.count, FeatureType.heart_rate, FeatureType.cosine]]
             # 12-23-19 note: I'm making the default base feature use cosine, not circadian model
             # so that it doesn't require MATLAB to run.
             # Feature set that uses cosine: [FeatureType.count, FeatureType.heart_rate, FeatureType.circadian_model]]

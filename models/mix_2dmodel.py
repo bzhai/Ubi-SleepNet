@@ -10,12 +10,12 @@ def num_flat_features(x):
     return num_features
 
 
-class VggIMG(nn.Module):
+class VggLateConcat(nn.Module):
     """
-    Treat inputs as a image using 3x1 kernel, e.g. mesa H=9, W=101
+    This is the VGG back borne model with late fusion using concatenation approach
     """
     def __init__(self, in_channels=9, num_classes=3, time_step_dim=25) -> None:
-        super(VggIMG, self).__init__()
+        super(VggLateConcat, self).__init__()
         self.channels = in_channels
         self.features = nn.Sequential(
             # #### block 1
@@ -58,12 +58,12 @@ class VggIMG(nn.Module):
         return x
 
 
-class VggIMGRes(nn.Module):
+class ResLateConcat(nn.Module):
     """
-    Treat inputs as a image using 3x1 kernel, e.g. mesa H=9, W=101
+    Treat inputs as an image using 3x1 kernel, e.g. mesa H=9, W=101
     """
     def __init__(self, in_channels=9, num_classes=3, time_step_dim=25) -> None:
-        super(VggIMGRes, self).__init__()
+        super(ResLateConcat, self).__init__()
         self.conv_1 = nn.Conv2d(1, 512, kernel_size=(1, 3), padding=(0, 1))  # con_1
         self.conv_2 = nn.Conv2d(512, 512, kernel_size=(1, 3), padding=(0, 1))  # con_2
         self.conv_3 = nn.Conv2d(512, 128, kernel_size=(1, 3), padding=(0, 1))  # conv_3
@@ -119,12 +119,12 @@ class VggIMGRes(nn.Module):
         return output_3
 
 
-class VggIMGResSum(nn.Module):
+class ResLateSum(nn.Module):
     """
-    Treat inputs as a image using 3x1 kernel, e.g. mesa H=9, W=101
+    Treat inputs as an image using 3x1 kernel, e.g. mesa H=9, W=101
     """
     def __init__(self, in_channels=9, num_classes=3, time_step_dim=25) -> None:
-        super(VggIMGResSum, self).__init__()
+        super(ResLateSum, self).__init__()
         self.conv_1 = nn.Conv2d(1, 512, kernel_size=(1, 3), padding=(0, 1))  # con_1
         self.conv_2 = nn.Conv2d(512, 512, kernel_size=(1, 3), padding=(0, 1))  # con_2
         self.conv_3 = nn.Conv2d(512, 128, kernel_size=(1, 3), padding=(0, 1))  # conv_3
@@ -180,12 +180,12 @@ class VggIMGResSum(nn.Module):
         return output_3
 
 
-class VggIMGSum(nn.Module):
+class VggLateSum(nn.Module):
     """
-    Treat inputs as a image using 3x1 kernel, e.g. mesa H=9, W=101
+    Treat inputs as an image using 3x1 kernel, e.g. mesa H=9, W=101
     """
     def __init__(self, in_channels=9, num_classes=3, time_step_dim=25) -> None:
-        super(VggIMGSum, self).__init__()
+        super(VggLateSum, self).__init__()
         self.channels = in_channels
         self.features = nn.Sequential(
             # #### block 1
@@ -231,7 +231,7 @@ class VggIMGSum(nn.Module):
 
 class VggIMGNOFC(nn.Module):
     """
-    Treat inputs as a image using 3x1 kernel, e.g. mesa H=9, W=101
+    Treat inputs as an image using 3x1 kernel, e.g. mesa H=9, W=101
     """
     def __init__(self) -> None:
         super(VggIMGNOFC, self).__init__()
@@ -264,7 +264,7 @@ class VggIMGNOFC(nn.Module):
 
 class VggIMGResNOFC(nn.Module):
     """
-    Treat inputs as a image using 3x1 kernel, e.g. mesa H=9, W=101
+    Treat inputs as an image using 3x1 kernel, e.g. mesa H=9, W=101
     """
     def __init__(self, in_channels=9, num_classes=3, time_step_dim=25) -> None:
         super(VggIMGResNOFC, self).__init__()

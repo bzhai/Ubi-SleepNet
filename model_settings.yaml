@@ -1,40 +1,36 @@
-VggAcc79F174_7_RM:
+VggEarlyConcat:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggAcc79F174_RM_SplitModal:
+VggHybridConcat:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggAcc79F174_RM_SplitModalAdd:
+VggHybridSum:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggAcc79F174_RM_SANTiDimMatAttMod1NLayer1Con:
+VggHybridAtt:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
 VggAcc79F174_RM_SANTimeDimMatrixAttOnMod1NLayer1:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggAcc79F174_RM_BiLinear:
+VggHybridBil:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggIMG:
+VggLateConcat:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggIMGSum:
+VggLateSum:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggIMGRes:
+ResLateConcat:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggIMGResSum:
+ResLateSum:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-VggAcc79F174ResdPlus:
-  FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-ResPlusSplitModalCon:
+ResEarlyConcat:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
 ResPlusSplitModalEleMul:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-ResPlusSplitModalPlus:
+ResHybridBil:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-ResPlusSplitModal_BiLinear:
-  FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-ResPlusSplitModal_SANTiDimMatAttMod1NLayer1Con:
+ResHybridAtt:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
 VggRawSANTiDimMatAttMod1NLayer1Con:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-ResPlusRawSplitModalCon:
+ResHybridConcat:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
-ResPlusRawSplitModalPlus:
+ResHybridSum:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}
 ResRawPlusSplitModal_SANTiDimMatAttMod1NLayer1Con:
   FC_TEMP_STEPS: {'20': 5, '50': 12, '100': 25}

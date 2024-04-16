@@ -4,3 +4,10 @@ class Epoch(object):
     def __init__(self, timestamp, index):
         self.timestamp = timestamp
         self.index = index
+
+    def to_dict(self):
+        return {
+            'timestamp': self.timestamp,
+            'index': self.index,
+            'duration': self.DURATION
+        }

@@ -215,9 +215,9 @@ def main(args):
 def parse_arguments(argv):
     parser = argparse.ArgumentParser()
     # specialised parameters
-    parser.add_argument('--nn_type', type=str, default="ResPlusSplitModal_SANTiDimMatAttMod1NLayer1Con",
+    parser.add_argument('--nn_type', type=str, default="ResHybridConcat",
                         help='define the neural network type')
-    parser.add_argument('--att_on_modality', type=str, default="car", help="act, car, none")
+    parser.add_argument('--att_on_modality', type=str, default="none", help="act, car, none")
     # general parameters for all models
     parser.add_argument('--optim', type=str, default="ADAM", help='optimisation')
     parser.add_argument('--log_interval', type=int, default=100, help='interval to log metrics')

@@ -14,7 +14,7 @@ class RawDataProcessor:
     BASE_FILE_PATH = utils.get_project_root().joinpath('outputs/cropped/')
 
     @staticmethod
-    def crop_all(subject_id):
+    def crop_all(subject_id, hz=1):
         # psg_raw_collection = PSGService.read_raw(subject_id)  # Used to extract PSG details from the reports
         psg_raw_collection = PSGService.read_precleaned(subject_id)  # Loads already extracted PSG data
         motion_collection = MotionService.load_raw(subject_id)
@@ -31,7 +31,10 @@ class RawDataProcessor:
         PSGService.write(psg_raw_collection)
         MotionService.write(motion_collection)
         HeartRateService.write(heart_rate_collection)
-        ActivityCountService.build_activity_counts_without_matlab(subject_id, motion_collection.data)  # Builds activity counts with python, not MATLAB
+        MotionService.up_down_sampling_xyz_from_collection_write(motion_collection, valid_interval, hz=hz)
+        # Builds activity counts with python, not MATLAB
+        ActivityCountService.build_activity_counts_without_matlab(subject_id, motion_collection.data)
+
 
     @staticmethod
     def get_intersecting_interval(collection_list):
@@ -56,7 +59,9 @@ class RawDataProcessor:
                                                                               start_time)
         hr_epoch_dictionary = RawDataProcessor.get_valid_epoch_dictionary(heart_rate_collection.timestamps,
                                                                           start_time)
-
+        # Bing:the above epoch dictionaries correspond to sleep epoch, as PSG label counts every 30s from 0,
+        # so we work out sleep epochs dictionary (indexes) backward from hr and acc signals to make sure these
+        # three time series are overlapped based on sleep epoch indices.
         valid_epochs = []
         for stage_item in psg_collection.data:
             epoch = stage_item.epoch

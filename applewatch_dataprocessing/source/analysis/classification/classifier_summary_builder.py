@@ -85,7 +85,7 @@ class ThreeClassClassifierSummaryBuilder(object):
 
     @staticmethod
     def build_leave_one_out(attributed_classifier: AttributedClassifier,
-                            feature_sets: [[FeatureType]], result_path) -> ClassifierSummary:
+                            feature_sets: [[FeatureType]]) -> ClassifierSummary:
         subject_ids = SubjectBuilder.get_all_subject_ids()
         subject_dictionary = SubjectBuilder.get_subject_dictionary()
 
@@ -93,11 +93,11 @@ class ThreeClassClassifierSummaryBuilder(object):
 
         return ThreeClassClassifierSummaryBuilder.run_feature_sets(data_splits, subject_dictionary,
                                                                    attributed_classifier,
-                                                                   feature_sets, result_path)
+                                                                   feature_sets)
 
     @staticmethod
     def run_feature_sets(data_splits: [DataSplit], subject_dictionary, attributed_classifier: AttributedClassifier,
-                         feature_sets: [[FeatureType]], result_path, use_preloaded=False):
+                         feature_sets: [[FeatureType]], use_preloaded=False):
         performance_dictionary = {}
         for feature_set in feature_sets:
             if use_preloaded:
@@ -107,9 +107,7 @@ class ThreeClassClassifierSummaryBuilder(object):
                                                                                               feature_set)
             else:
                 raw_performance_results = ClassifierService.run_three_class(data_splits, attributed_classifier,
-                                                                            subject_dictionary, feature_set, result_path)
-                # raw_performance_results = ClassifierService.run_three_class_single_thread(data_splits, attributed_classifier,
-                #                                                             subject_dictionary, feature_set)
+                                                                            subject_dictionary, feature_set)
             performance_dictionary[tuple(feature_set)] = raw_performance_results
 
         return ClassifierSummary(attributed_classifier, performance_dictionary)

@@ -144,7 +144,7 @@ class PerformancePlotBuilder(object):
 
             number_of_subjects = len(raw_performances)
 
-            plot_color = FeatureSetService.get_color(feature_set)  # e.g. sns.xkcd_rgb["medium pink"]
+            plot_color = FeatureSetService.get_color(feature_set)
 
             for subject_index in range(number_of_subjects):
                 raw_performance = raw_performances[subject_index]

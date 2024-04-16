@@ -30,18 +30,18 @@ def get_num_in_channel_1_2(dataset_name="mesa"):
 
 
 def build_2d_model(nn_type, dataset, num_classes, seq_len):
-    if nn_type == "VggIMG":
-        sleep_model = VggIMG(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
-                             time_step_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "VggIMGSum":
-        sleep_model = VggIMGSum(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
-                                time_step_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "VggIMGRes":
-        sleep_model = VggIMGRes(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
-                                time_step_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "VggIMGResSum":
-        sleep_model = VggIMGResSum(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
-                                   time_step_dim=get_model_time_step_dim(nn_type, seq_len))
+    if nn_type == "VggLateConcat":
+        sleep_model = VggLateConcat(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
+                                    time_step_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "VggLateSum":
+        sleep_model = VggLateSum(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
+                                 time_step_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "ResLateConcat":
+        sleep_model = ResLateConcat(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
+                                    time_step_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "ResLateSum":
+        sleep_model = ResLateSum(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
+                                 time_step_dim=get_model_time_step_dim(nn_type, seq_len))
     else:
         raise Exception("model specified not existed!")
     return sleep_model

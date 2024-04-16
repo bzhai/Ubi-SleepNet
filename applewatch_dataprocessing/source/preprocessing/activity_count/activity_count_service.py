@@ -16,6 +16,7 @@ class ActivityCountService(object):
         counts_array = ActivityCountService.load(activity_counts_path)
         return ActivityCountCollection(subject_id=subject_id, data=counts_array)
 
+
     @staticmethod
     def load(counts_file):
         counts_array = pd.read_csv(str(counts_file)).values
@@ -24,6 +25,10 @@ class ActivityCountService(object):
     @staticmethod
     def get_cropped_file_path(subject_id):
         return Constants.CROPPED_FILE_PATH.joinpath(subject_id + "_cleaned_counts.out")
+
+    @staticmethod
+    def get_cropped_raw_data_file_path(subject_id, hz):
+        return Constants.CROPPED_FILE_PATH.joinpath(subject_id + f"_cleaned_resampled_{hz}_hz.out")
 
     @staticmethod
     def build_activity_counts():
@@ -66,6 +71,8 @@ class ActivityCountService(object):
         activity_count_output_path = ActivityCountService.get_cropped_file_path(subject_id)
         np.savetxt(activity_count_output_path, output, fmt='%f', delimiter=',')
 
+
+
     @staticmethod
     def max2epochs(data, fs, epoch):
         data = data.flatten()
@@ -97,3 +104,4 @@ class ActivityCountService(object):
 
         cropped_data = activity_count_collection.data[valid_indices, :]
         return ActivityCountCollection(subject_id=subject_id, data=cropped_data)
+

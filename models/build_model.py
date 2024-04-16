@@ -1,6 +1,6 @@
 from models.baseline_models import *
 from models.mix_model import *
-from models.removed_last_maxpool import *
+from models.mix_model import VggEarlyConcat, VggHybridConcat, VggHybridSum, VggHybridAtt, VggHybridBil
 import yaml
 import os
 from easydict import EasyDict as edict
@@ -75,17 +75,18 @@ def build_model(nn_type, dataset, num_classes, seq_len, modality):
     """
     if nn_type == "CNN":
         model = CNN(in_channels=get_num_in_channel(dataset), num_classes=num_classes)
-    elif nn_type == "VggAcc79F174ResdPlus":
-        model = VggAcc79F174ResdPlus(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
-                                     time_step_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "ResPlusSplitModalCon":
-        model = ResPlusSplitModalCon(in_channels_1=get_num_in_channel_2D(dataset)[0],
-                                     in_channels_2=get_num_in_channel_2D(dataset)[1],
-                                     num_classes=num_classes,
-                                     time_step_dim=get_model_time_step_dim(nn_type, seq_len)
-                                     )
-    elif nn_type == "ResPlusSplitModalPlus":
-        model = ResPlusSplitModalPlus(
+    elif nn_type == "ResEarlyConcat":
+
+        model = ResEarlyConcat(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
+                               time_step_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "ResHybridConcat":
+        model = ResHybridConcat(in_channels_1=get_num_in_channel_2D(dataset)[0],
+                                in_channels_2=get_num_in_channel_2D(dataset)[1],
+                                num_classes=num_classes,
+                                time_step_dim=get_model_time_step_dim(nn_type, seq_len)
+                                )
+    elif nn_type == "ResHybridSum":
+        model = ResHybridSum(
             in_channels_1=get_num_in_channel_2D(dataset)[0],
             in_channels_2=get_num_in_channel_2D(dataset)[1],
             num_classes=num_classes,
@@ -93,47 +94,48 @@ def build_model(nn_type, dataset, num_classes, seq_len, modality):
         )
 
     # ################ ResNet as ResNet use plus ###############
-    elif nn_type == "ResPlusSplitModal_BiLinear":
-        model = ResPlusSplitModal_BiLinear(
+    elif nn_type == "ResHybridBil":
+        model = ResHybridBil(
             in_channels_1=get_num_in_channel_2D(dataset)[0],
             in_channels_2=get_num_in_channel_2D(dataset)[1],
             num_classes=num_classes
         )
 
-    elif nn_type == "ResPlusSplitModal_SANTiDimMatAttMod1NLayer1Con":
+    elif nn_type == "ResHybridAtt":
         assert modality != "none"
-        model = ResPlusSplitModal_SANTiDimMatAttMod1NLayer1Con(
+        model = ResHybridAtt(
             in_channels_1=get_num_in_channel_2D(dataset)[0],
             in_channels_2=get_num_in_channel_2D(dataset)[1],
             num_classes=num_classes,
             att_on_modality=modality,
-            time_step_dim=get_model_time_step_dim('ResPlusSplitModal_SANTiDimMatAttMod1NLayer1Con', seq_len=seq_len)
+            time_step_dim=get_model_time_step_dim(nn_type, seq_len=seq_len)
         )
     # ############### change the VGG network removed the last max pooling layer ###############
-    elif nn_type == "VggAcc79F174_7_RM":
-        model = VggAcc79F174_7_RM(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
-                                  fc_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "VggAcc79F174_RM_SplitModal":
-        model = VggAcc79F174_RM_SplitModal(in_channels_1=get_num_in_channel_2D(dataset)[0],
-                                           in_channels_2=get_num_in_channel_2D(dataset)[1],
-                                           num_classes=num_classes,
-                                           fc_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "VggAcc79F174_RM_SplitModalAdd":
-        model = VggAcc79F174_RM_SplitModalAdd(in_channels_1=get_num_in_channel_2D(dataset)[0],
-                                              in_channels_2=get_num_in_channel_2D(dataset)[1],
-                                              num_classes=num_classes,
-                                              fc_dim=get_model_time_step_dim(nn_type, seq_len))
-    elif nn_type == "VggAcc79F174_RM_SANTiDimMatAttMod1NLayer1Con":
+    elif nn_type == "VggEarlyConcat":
+        # this is the early stage fusion using concatenation approach
+        model = VggEarlyConcat(in_channels=get_num_in_channel(dataset), num_classes=num_classes,
+                               fc_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "VggHybridConcat":
+        model = VggHybridConcat(in_channels_1=get_num_in_channel_2D(dataset)[0],
+                                in_channels_2=get_num_in_channel_2D(dataset)[1],
+                                num_classes=num_classes,
+                                fc_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "VggHybridSum":
+        model = VggHybridSum(in_channels_1=get_num_in_channel_2D(dataset)[0],
+                             in_channels_2=get_num_in_channel_2D(dataset)[1],
+                             num_classes=num_classes,
+                             fc_dim=get_model_time_step_dim(nn_type, seq_len))
+    elif nn_type == "VggHybridAtt":
         assert modality != "none"
-        model = VggAcc79F174_RM_SANTiDimMatAttMod1NLayer1Con(
+        model = VggHybridAtt(
             in_channels_1=get_num_in_channel_2D(dataset)[0],
             in_channels_2=get_num_in_channel_2D(dataset)[1],
             num_classes=num_classes,
             att_on_modality=modality,
             time_step_dim=get_model_time_step_dim(nn_type, seq_len)
         )
-    elif nn_type == "VggAcc79F174_RM_BiLinear":
-        model = VggAcc79F174_RM_BiLinear(
+    elif nn_type == "VggHybridBil":
+        model = VggHybridBil(
             in_channels_1=get_num_in_channel_2D(dataset)[0],
             in_channels_2=get_num_in_channel_2D(dataset)[1],
             num_classes=num_classes,

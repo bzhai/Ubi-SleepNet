@@ -1014,34 +1014,6 @@ def plot_save_confusion_matrix(y_true, y_pred, class_names=[], location="",
                                          show_normed=normalize,
                                          class_names=class_names,
                                          text_size=fontsize)
-    # ############## old code to plot confusion matrix ####################
-    # im = ax.imshow(cm, interpolation='nearest', cmap=cmap)
-    # ax.figure.colorbar(im, ax=ax)
-    # # We want to show all ticks...
-    # ax.set(xticks=np.arange(cm.shape[1]),
-    #        yticks=np.arange(cm.shape[0]),
-    #        # ... and label them with the respective list entries
-    #        xticklabels=classes, yticklabels=classes,
-    #        title=title,
-    #        ylabel='True label',
-    #        xlabel=xlabel)
-    #
-    # # Rotate the tick labels and set their alignment.
-    # plt.setp(ax.get_xticklabels(), rotation=45, ha="right",
-    #          rotation_mode="anchor")
-    #
-    # # Loop over dataset dimensions and create text annotations.
-    # fmt = '.2f' if normalize else 'd'
-    # thresh = cm.max() / 2.
-    # for i in range(cm.shape[0]):
-    #     for j in range(cm.shape[1]):
-    #         ax.text(j, i, format(cm[i, j], fmt),
-    #                 ha="center", va="center",
-    #                 color = "black"
-    #                 #color="white" if cm[i, j] > thresh else "black"
-    #                 )
-    #
-    # fig.tight_layout()
     # #######################################################################
     time_now = datetime.now().strftime("%Y-%m-%d-%H%M%S")
     confusion_png = os.path.join(location, title + "_" + time_now + "cm.png")

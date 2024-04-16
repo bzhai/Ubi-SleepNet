@@ -1,5 +1,5 @@
 import csv
-
+import os
 import numpy as np
 import pandas as pd
 
@@ -59,7 +59,8 @@ class PSGService(object):
 
     @staticmethod
     def read_precleaned(subject_id):
-        psg_path = str(utils.get_project_root().joinpath('data/labels/' + subject_id + '_labeled_sleep.txt'))
+        # psg_path = str(utils.get_project_root().joinpath('data/labels/' + subject_id + '_labeled_sleep.txt'))
+        psg_path = str(os.path.join(Constants.RAW_PATH, 'labels', subject_id + '_labeled_sleep.txt'))
         data = []
 
         with open(psg_path, 'rt') as csv_file:

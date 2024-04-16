@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import os
 
 from source import utils
 from source.constants import Constants
@@ -47,5 +48,7 @@ class HeartRateService(object):
 
     @staticmethod
     def get_raw_file_path(subject_id):
-        heart_rate_dir = utils.get_project_root().joinpath('data/heart_rate/')
-        return heart_rate_dir.joinpath(subject_id + '_heartrate.txt')
+        # heart_rate_dir = utils.get_project_root().joinpath('data/heart_rate/')
+        heart_rate_dir = Constants.RAW_PATH
+        return os.path.join(heart_rate_dir, "heart_rate", subject_id + '_heartrate.txt')
+        # return heart_rate_dir.joinpath(subject_id + '_heartrate.txt')

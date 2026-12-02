@@ -26,6 +26,7 @@ from mlxtend.plotting import plot_confusion_matrix as mlxtend_plot_confusion_mat
 from mlxtend.evaluate import confusion_matrix as mlxtend_confusion_matrix
 import numpy as np
 import pandas as pd
+from utilities.legacy_hdf import open_trusted_legacy_hdf
 import os
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
@@ -239,13 +240,12 @@ def load_scaler(path, file_type=".pkl"):
 
 def load_h5_df_train_test_dataset(path):
     """ this is only for the mesa dataset!!!!!"""
-    store = pd.HDFStore(path, 'r')
-    dftrain = store["train"]
-    dftest = store["test"]
-    feature_name = store["featnames"].values.tolist()
-    if type(feature_name[0]) is list:
-        feature_name = list(itertools.chain.from_iterable(feature_name))
-    store.close()
+    with open_trusted_legacy_hdf(path) as store:
+        dftrain = store["train"]
+        dftest = store["test"]
+        feature_name = store["featnames"].values.tolist()
+        if type(feature_name[0]) is list:
+            feature_name = list(itertools.chain.from_iterable(feature_name))
     return dftrain, dftest, feature_name
 
 
@@ -1234,13 +1234,12 @@ def re_calc_posterior(likelihood, prior_prob):
 
 def load_h5_dataset(path):
     start = time.time()
-    store = pd.HDFStore(path, 'r')
-    df_train = store["train"]
-    df_test = store["test"]
-    feature_name = store["featnames"].values.tolist()
-    if type(feature_name[0]) is list:
-        feature_name = list(itertools.chain.from_iterable(feature_name))
-    store.close()
+    with open_trusted_legacy_hdf(path) as store:
+        df_train = store["train"]
+        df_test = store["test"]
+        feature_name = store["featnames"].values.tolist()
+        if type(feature_name[0]) is list:
+            feature_name = list(itertools.chain.from_iterable(feature_name))
     print("loading dataset spend : %s" % time.strftime("%H:%M:%S", time.gmtime(time.time() - start)))
     return df_train, df_test, feature_name
 

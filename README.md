@@ -6,6 +6,24 @@ Three-stage Sleep Classification Using Ubiquitous Sensing.
 * 2022-05-05 Uploaded preprocessed CSV files of the Apple Watch dataset
 * 2024-04-02 Uploaded the missing feature extraction code for the Apple Watch dataset. And the 
 ## Dataset Download
+
+**HDF5 safety:** Only use datasets you generated from verified inputs or obtained
+from a source you trust. The legacy pandas/PyTables readers used by some MESA
+and Apple Watch workflows are disabled by default because reading an untrusted
+HDF5 file can execute code ([PyTables advisory](https://github.com/advisories/GHSA-3r7g-mq96-7hhc)).
+After verifying the provenance of **all** data and cached files for your run,
+you can opt in for that process. For example, on Linux/macOS:
+
+```sh
+UBI_SLEEPNET_TRUST_LEGACY_HDF5=1 python -m train_val_test --nn_type Vggacc79f174_7 --epochs 20 --dataset mesa
+```
+
+On PowerShell, set `$env:UBI_SLEEPNET_TRUST_LEGACY_HDF5 = '1'` in the session
+before running the command and remove it afterwards with
+`Remove-Item Env:UBI_SLEEPNET_TRUST_LEGACY_HDF5`. Do not set the flag globally.
+This is a compatibility opt-in, not a safe way to open untrusted files. The
+separate `h5py` loaders do not use this PyTables opt-in.
+
 * [MESA Dataset](https://sleepdata.org/datasets/mesa)
 * [Apple Watch](https://physionet.org/content/sleep-accel/1.0.0/heart_rate/)
 * [Preprocessed Apple Watch H5 file used in the paper](https://drive.google.com/drive/folders/1GDPVpUZMes8FZz1fieGQt0eYBEiakUke?usp=sharing) Please download the H5 files and put it into the Dataset folder
